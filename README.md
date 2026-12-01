@@ -38,7 +38,7 @@ One signed `NeoX.zxp` installs five panels under **Window › Extensions**:
 
 No debug mode or registry changes are needed: the package is signed.
 
-**Coming from NeoX 2.x or 3.0.0?** Install the latest version over it once, by hand, as above. Your NeoX Note board and settings are kept. After that (3.0.1 and newer), updates come to you inside NeoX. (3.0.0 looked for updates at a wrong address, so it may not tell you about new versions.)
+**Coming from NeoX 3.0.1, 3.0.0 or 2.x?** Install the latest version over it once, by hand, as above. Your NeoX Note board and settings are kept. After that (3.0.2 and newer), updates come to you inside NeoX. (3.0.2 is signed with a new NeoX certificate, so 3.0.1 can't install it by itself: its update banner ends with "isn't signed with the NeoX certificate".) (3.0.0 looked for updates at a wrong address, so it may not tell you about new versions.)
 
 **Coming from an old unsigned copy of NeoX Note?** First delete the folder `%APPDATA%\Adobe\CEP\extensions\NeoX Note` (Windows) or `~/Library/Application Support/Adobe/CEP/extensions/NeoX Note` (macOS). Your tasks are stored elsewhere and are not touched.
 
@@ -196,6 +196,7 @@ Back up the `NeoX` folder to keep your board.
 - **Copy / Paste Ease** works on any number of keyframes, not just one pair.
 - **Scale + / −** now use the *Amount* in px, like Move, instead of %, so big layers no longer jump.
 - The Amount quick values moved into a **▼** menu next to the field.
+- NeoX is now signed with a new certificate. **On 3.0.1, install 3.0.2 by hand once** (see *Install*); later updates install themselves again.
 
 **3.0.1**
 - **True Comp Duplicate, Shift + click**: pick which layers get their own copy of their source; the rest keep the original.
