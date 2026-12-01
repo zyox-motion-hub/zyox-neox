@@ -1,11 +1,12 @@
 # NeoX for After Effects
 
-**Version 3.0.1** · Windows & macOS · After Effects 2019 (16.0) and newer
+**Version 3.0.2** · Windows & macOS · After Effects 2019 (16.0) and newer
 
 NeoX is a toolset panel for Adobe After Effects. It covers:
 
 - quick offsets, alignment and layouts (ring, arc, grid);
-- an ease graph editor;
+- null tools (Nullover): nulls for layers, paths and Puppet pins;
+- an ease graph editor with multi-keyframe Copy / Paste Ease, Clone and Reverse Keyframes;
 - comp tools;
 - copy/paste of properties and expressions;
 - text splitting and styling, and an expression helper;
@@ -68,13 +69,23 @@ The page scrolls with the mouse wheel. Inputs, options, the current tab and the 
 - **Arrows**: move the selected layers by *Amount* px. **Shift** = double, **Ctrl/Cmd** = 1 px.
   **Alt + arrow**: snap the anchor point to that side of the layer (masks are taken into account).
 - **Center button**: reset Position · **Alt**: snap the anchor point to the center.
-- **Scale + / −**: scale by *Amount* % (**Shift** = double, **Ctrl/Cmd** = 1 %) · **Reset scale** button.
+- **Scale + / −**: makes the layer *Amount* px bigger or smaller, the same distance a Move click travels (the longest side grows or shrinks by that much; parents' Scale is taken into account). **Shift** = double, **Ctrl/Cmd** = 1 px · **Reset scale** button.
 - **Flip** vertical / horizontal.
 - **Follow Scale**: select the guide layer first, then the others. Only their **Scale** changes, with proportions kept; parents' Scale is taken into account and keyframed Scale is resized key by key.
   - **Click: Center Fit**, fit inside the guide's box.
   - **Right-click → Height Fit**: as tall as the guide (may stick out at the sides).
   - **Right-click → Width Fit**: as wide as the guide (may stick out above and below).
-- Quick amounts: 10, 20, 50, 100.
+- **▼ next to Amount**: quick amounts 1, 2, 5, 10, 20, 25, 50, 100, 200 px (or **Alt + ↓** in the field).
+
+**Nullover**: null tools, next to the Offsetter (under it when the panel is very narrow). **Alt + click** runs a button's second action.
+
+| Button | Click | Alt + click |
+|---|---|---|
+| **Add Null** | Nothing selected: a null in the centre of the comp. Layers selected: one null in the centre of all of them, and the layers are parented to it. | A separate null for each selected layer, at its centre. The null takes over the layer's parent, so nothing moves. |
+| **Push Keyframes to Null** | Select one layer: its Transform animation moves to a controller null and the layer is parented to it. If its parent is already a null, that null gets the animation. | |
+| **Points** | Select a Mask Path or Shape Path: one null per vertex, each **null follows its point**. | **Points follow Nulls**: move or animate the nulls to drive the path. |
+| **Pins** | Select Puppet Position pins (or the whole Puppet effect): one null per pin that **follows the pin**. | **Pins follow Nulls**: one controller null per pin drives it. |
+| **Null Tracer** | Select a Mask Path or Shape Path: a null travels along it with a *Progress* slider (0–100) and turns with the path. | |
 
 **Align**
 - Align to the **Composition** or to the **Selection** (the first selected layer is the reference).
@@ -91,7 +102,10 @@ The page scrolls with the mouse wheel. Inputs, options, the current tab and the 
 **Graph Editor**
 - **Speed graph** (like After Effects) or **Value graph** for the selected keyframes; drag the handles, **Shift** = 0 speed.
 - Follows the keyframes you select in the timeline.
-- **Copy Ease / Paste Ease**, **Continuous** (lock outgoing velocity to incoming), **Rove Across Time** (Position).
+- **Copy Ease / Paste Ease** for any number of keyframes, on one or more properties. Copy reads every selected segment in order; Paste gives segment 1 the first copied ease, segment 2 the second, and so on (repeating if you select more). Properties are matched by type first (Position to Position). Eases fit any value change and duration.
+- **Continuous** (lock outgoing velocity to incoming), **Rove Across Time** (Position).
+- **Clone Keyframe**: copies the selected keyframes (values, eases, motion path, labels) to the time indicator with the same spacing, also across layers and properties. If the time indicator is inside the selection, the copy starts one frame after the last key. The copies get selected, so you can move on and click again.
+- **Reverse Keyframes**: the selected keyframes play their values in reverse order, but every keyframe keeps its time and its original ease (unlike After Effects' *Time-Reverse Keyframes*, the ease is not mirrored). Position follows the same motion path backwards.
 
 **EasyComp**
 - **True Comp Duplicate**: duplicates the selected comps (or the open comp) with *every* nested precomp **and every asset** copied too, so nothing is shared with the original.
@@ -175,6 +189,13 @@ Back up the `NeoX` folder to keep your board.
 ---
 
 ## What's new
+
+**3.0.2**
+- **Nullover**: null tools next to the Offsetter. Add Null (Alt: one per layer), Push Keyframes to Null, Nulls follow Points (Alt: Points follow Nulls), Nulls follow Pins (Alt: Pins follow Nulls) and Null Tracer.
+- **Clone Keyframe** and **Reverse Keyframes** (keeps the original ease) in the Graph Editor.
+- **Copy / Paste Ease** works on any number of keyframes, not just one pair.
+- **Scale + / −** now use the *Amount* in px, like Move, instead of %, so big layers no longer jump.
+- The Amount quick values moved into a **▼** menu next to the field.
 
 **3.0.1**
 - **True Comp Duplicate, Shift + click**: pick which layers get their own copy of their source; the rest keep the original.
