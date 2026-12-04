@@ -1,6 +1,6 @@
 # NeoX for After Effects
 
-**Version 3.0.2** · Windows & macOS · After Effects 2019 (16.0) and newer
+**Version 3.0.3** · Windows & macOS · After Effects 2019 (16.0) and newer
 
 NeoX is a toolset panel for Adobe After Effects. It covers:
 
@@ -189,6 +189,12 @@ Back up the `NeoX` folder to keep your board.
 ---
 
 ## What's new
+
+**3.0.3**
+- **Nullover**: every null now goes right above its layer (not at the top of the comp) and is trimmed to the layer's in / out points (several layers: the earliest in to the latest out).
+- **Push Keyframes to Null** fixed: keyframes no longer disappear and the null sits in the right place. Works on several layers at once.
+- **Nulls follow Points / Points follow Nulls / Null Tracer**: Rectangle, Ellipse and Polystar shapes are converted to a Bezier path first, shape-group transforms are taken into account, and you can simply select the shape layer.
+- **Clone Keyframe**: copies are no longer Continuous / Auto Bezier and hold still where they meet the other keyframes.
 
 **3.0.2**
 - **Nullover**: null tools next to the Offsetter. Add Null (Alt: one per layer), Push Keyframes to Null, Nulls follow Points (Alt: Points follow Nulls), Nulls follow Pins (Alt: Pins follow Nulls) and Null Tracer.
