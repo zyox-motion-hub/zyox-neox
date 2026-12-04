@@ -77,15 +77,15 @@ The page scrolls with the mouse wheel. Inputs, options, the current tab and the 
   - **Right-click → Width Fit**: as wide as the guide (may stick out above and below).
 - **▼ next to Amount**: quick amounts 1, 2, 5, 10, 20, 25, 50, 100, 200 px (or **Alt + ↓** in the field).
 
-**Nullover**: null tools, next to the Offsetter (under it when the panel is very narrow). **Alt + click** runs a button's second action.
+**Nullover**: null tools, next to the Offsetter (under it when the panel is very narrow). **Alt + click** runs a button's second action. Every null goes right above the layer it belongs to and is trimmed to the same in / out points (for several layers: from the earliest in to the latest out).
 
 | Button | Click | Alt + click |
 |---|---|---|
 | **Add Null** | Nothing selected: a null in the centre of the comp. Layers selected: one null in the centre of all of them, and the layers are parented to it. | A separate null for each selected layer, at its centre. The null takes over the layer's parent, so nothing moves. |
-| **Push Keyframes to Null** | Select one layer: its Transform animation moves to a controller null and the layer is parented to it. If its parent is already a null, that null gets the animation. | |
-| **Points** | Select a Mask Path or Shape Path: one null per vertex, each **null follows its point**. | **Points follow Nulls**: move or animate the nulls to drive the path. |
+| **Push Keyframes to Null** | Select one or more layers: their Position, Scale and Rotation (every keyframe, ease, motion path and expression) move to a new null, and the layer is parented to it. The layer looks exactly the same; its Anchor Point stays on the layer. | |
+| **Points** | Select a shape layer, a mask or a path: one null per point, each **null follows its point**. Rectangle, Ellipse and Polystar shapes are converted to a Bezier path first; shape-group transforms are taken into account. | **Points follow Nulls**: move or animate the nulls to drive the path. |
 | **Pins** | Select Puppet Position pins (or the whole Puppet effect): one null per pin that **follows the pin**. | **Pins follow Nulls**: one controller null per pin drives it. |
-| **Null Tracer** | Select a Mask Path or Shape Path: a null travels along it with a *Progress* slider (0–100) and turns with the path. | |
+| **Null Tracer** | Select a shape layer, a mask or a path: a null travels along it with a *Progress* slider (0–100) and turns with the path. | |
 
 **Align**
 - Align to the **Composition** or to the **Selection** (the first selected layer is the reference).
@@ -104,7 +104,7 @@ The page scrolls with the mouse wheel. Inputs, options, the current tab and the 
 - Follows the keyframes you select in the timeline.
 - **Copy Ease / Paste Ease** for any number of keyframes, on one or more properties. Copy reads every selected segment in order; Paste gives segment 1 the first copied ease, segment 2 the second, and so on (repeating if you select more). Properties are matched by type first (Position to Position). Eases fit any value change and duration.
 - **Continuous** (lock outgoing velocity to incoming), **Rove Across Time** (Position).
-- **Clone Keyframe**: copies the selected keyframes (values, eases, motion path, labels) to the time indicator with the same spacing, also across layers and properties. If the time indicator is inside the selection, the copy starts one frame after the last key. The copies get selected, so you can move on and click again.
+- **Clone Keyframe**: copies the selected keyframes (values, eases, motion path, labels) to the time indicator with the same spacing, also across layers and properties. If the time indicator is inside the selection, the copy starts one frame after the last key. The copies are never Continuous / Auto Bezier and hold still where they meet the other keyframes. They get selected, so you can move on and click again.
 - **Reverse Keyframes**: the selected keyframes play their values in reverse order, but every keyframe keeps its time and its original ease (unlike After Effects' *Time-Reverse Keyframes*, the ease is not mirrored). Position follows the same motion path backwards.
 
 **EasyComp**
