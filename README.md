@@ -193,7 +193,7 @@ Back up the `NeoX` folder to keep your board.
 **3.0.3**
 - **Nullover**: every null now goes right above its layer (not at the top of the comp), is trimmed to the layer's in / out points (several layers: the earliest in to the latest out) and keeps Scale 100 %.
 - **Push Keyframes to Null** fixed: keyframes no longer disappear or turn into eases, and the null sits in the right place. Scale moves only when it's animated (otherwise the null keeps 100 %). A null the layer already has is reused. Works on several layers at once.
-- **Pins**: Click now makes the pins follow the nulls; Alt + click makes nulls that follow the pins.
+- **Pins**: Click now makes the pins follow the nulls; Alt + click makes nulls that follow the pins. Only the pins you select get a null (select the whole Puppet effect for all of them).
 - **Nulls follow Points / Points follow Nulls / Null Tracer**: Rectangle, Ellipse and Polystar shapes are converted to a Bezier path first, shape-group transforms are taken into account, and you can simply select the shape layer.
 - **Clone Keyframe**: copies are no longer Continuous / Auto Bezier and hold still where they meet the other keyframes.
 
