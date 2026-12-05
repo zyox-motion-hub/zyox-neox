@@ -1,11 +1,12 @@
 # NeoX for After Effects
 
-**Version 3.0.1** · Windows & macOS · After Effects 2019 (16.0) and newer
+**Version 3.0.3** · Windows & macOS · After Effects 2019 (16.0) and newer
 
 NeoX is a toolset panel for Adobe After Effects. It covers:
 
 - quick offsets, alignment and layouts (ring, arc, grid);
-- an ease graph editor;
+- null tools (Nullover): nulls for layers, paths and Puppet pins;
+- an ease graph editor with multi-keyframe Copy / Paste Ease, Clone and Reverse Keyframes;
 - comp tools;
 - copy/paste of properties and expressions;
 - text splitting and styling, and an expression helper;
@@ -37,7 +38,7 @@ One signed `NeoX.zxp` installs five panels under **Window › Extensions**:
 
 No debug mode or registry changes are needed: the package is signed.
 
-**Coming from NeoX 2.x or 3.0.0?** Install the latest version over it once, by hand, as above. Your NeoX Note board and settings are kept. After that (3.0.1 and newer), updates come to you inside NeoX. (3.0.0 looked for updates at a wrong address, so it may not tell you about new versions.)
+**Coming from NeoX 3.0.1, 3.0.0 or 2.x?** Install the latest version over it once, by hand, as above. Your NeoX Note board and settings are kept. After that (3.0.2 and newer), updates come to you inside NeoX. (3.0.2 is signed with a new NeoX certificate, so 3.0.1 can't install it by itself: its update banner ends with "isn't signed with the NeoX certificate".) (3.0.0 looked for updates at a wrong address, so it may not tell you about new versions.)
 
 **Coming from an old unsigned copy of NeoX Note?** First delete the folder `%APPDATA%\Adobe\CEP\extensions\NeoX Note` (Windows) or `~/Library/Application Support/Adobe/CEP/extensions/NeoX Note` (macOS). Your tasks are stored elsewhere and are not touched.
 
@@ -68,13 +69,23 @@ The page scrolls with the mouse wheel. Inputs, options, the current tab and the 
 - **Arrows**: move the selected layers by *Amount* px. **Shift** = double, **Ctrl/Cmd** = 1 px.
   **Alt + arrow**: snap the anchor point to that side of the layer (masks are taken into account).
 - **Center button**: reset Position · **Alt**: snap the anchor point to the center.
-- **Scale + / −**: scale by *Amount* % (**Shift** = double, **Ctrl/Cmd** = 1 %) · **Reset scale** button.
+- **Scale + / −**: makes the layer *Amount* px bigger or smaller, the same distance a Move click travels (the longest side grows or shrinks by that much; parents' Scale is taken into account). **Shift** = double, **Ctrl/Cmd** = 1 px · **Reset scale** button.
 - **Flip** vertical / horizontal.
 - **Follow Scale**: select the guide layer first, then the others. Only their **Scale** changes, with proportions kept; parents' Scale is taken into account and keyframed Scale is resized key by key.
   - **Click: Center Fit**, fit inside the guide's box.
   - **Right-click → Height Fit**: as tall as the guide (may stick out at the sides).
   - **Right-click → Width Fit**: as wide as the guide (may stick out above and below).
-- Quick amounts: 10, 20, 50, 100.
+- **▼ next to Amount**: quick amounts 1, 2, 5, 10, 20, 25, 50, 100, 200 px (or **Alt + ↓** in the field).
+
+**Nullover**: null tools, next to the Offsetter (under it when the panel is very narrow). **Alt + click** runs a button's second action. Every null goes right above the layer it belongs to and is trimmed to the same in / out points (for several layers: from the earliest in to the latest out).
+
+| Button | Click | Alt + click |
+|---|---|---|
+| **Add Null** | Nothing selected: a null in the centre of the comp. Layers selected: one null in the centre of all of them, and the layers are parented to it. | A separate null for each selected layer, at its centre. The null takes over the layer's parent, so nothing moves. |
+| **Push Keyframes to Null** | Select one or more layers: their Position and Rotation (every keyframe exactly as it is, plus expressions) move to a null, and the layer is parented to it. The layer looks exactly the same. Scale moves too when it has keyframes; otherwise it stays on the layer and the null keeps 100 %. If the layer is already the only child of a plain null, that null is used; otherwise a new one is made. | |
+| **Points** | Select a shape layer, a mask or a path: one null per point, each **null follows its point**. Rectangle, Ellipse and Polystar shapes are converted to a Bezier path first; shape-group transforms are taken into account. | **Points follow Nulls**: move or animate the nulls to drive the path. |
+| **Pins** | Select Puppet Position pins (or the whole Puppet effect): one controller null per pin, **the pin follows the null**. | **Nulls follow Pins**: one null per pin that follows it. |
+| **Null Tracer** | Select a shape layer, a mask or a path: a null travels along it with a *Progress* slider (0–100) and turns with the path. | |
 
 **Align**
 - Align to the **Composition** or to the **Selection** (the first selected layer is the reference).
@@ -91,7 +102,10 @@ The page scrolls with the mouse wheel. Inputs, options, the current tab and the 
 **Graph Editor**
 - **Speed graph** (like After Effects) or **Value graph** for the selected keyframes; drag the handles, **Shift** = 0 speed.
 - Follows the keyframes you select in the timeline.
-- **Copy Ease / Paste Ease**, **Continuous** (lock outgoing velocity to incoming), **Rove Across Time** (Position).
+- **Copy Ease / Paste Ease** for any number of keyframes, on one or more properties. Copy reads every selected segment in order; Paste gives segment 1 the first copied ease, segment 2 the second, and so on (repeating if you select more). Properties are matched by type first (Position to Position). Eases fit any value change and duration.
+- **Continuous** (lock outgoing velocity to incoming), **Rove Across Time** (Position).
+- **Clone Keyframe**: copies the selected keyframes (values, eases, motion path, labels) to the time indicator with the same spacing, also across layers and properties. If the time indicator is inside the selection, the copy starts one frame after the last key. The copies are never Continuous / Auto Bezier and hold still where they meet the other keyframes. They get selected, so you can move on and click again.
+- **Reverse Keyframes**: the selected keyframes play their values in reverse order, but every keyframe keeps its time and its original ease (unlike After Effects' *Time-Reverse Keyframes*, the ease is not mirrored). Position follows the same motion path backwards.
 
 **EasyComp**
 - **True Comp Duplicate**: duplicates the selected comps (or the open comp) with *every* nested precomp **and every asset** copied too, so nothing is shared with the original.
@@ -175,6 +189,21 @@ Back up the `NeoX` folder to keep your board.
 ---
 
 ## What's new
+
+**3.0.3**
+- **Nullover**: every null now goes right above its layer (not at the top of the comp), is trimmed to the layer's in / out points (several layers: the earliest in to the latest out) and keeps Scale 100 %.
+- **Push Keyframes to Null** fixed: keyframes no longer disappear or turn into eases, and the null sits in the right place. Scale moves only when it's animated (otherwise the null keeps 100 %). A null the layer already has is reused. Works on several layers at once.
+- **Pins**: Click now makes the pins follow the nulls; Alt + click makes nulls that follow the pins. Only the pins you select get a null (select the whole Puppet effect for all of them).
+- **Nulls follow Points / Points follow Nulls / Null Tracer**: Rectangle, Ellipse and Polystar shapes are converted to a Bezier path first, shape-group transforms are taken into account, and you can simply select the shape layer.
+- **Clone Keyframe**: copies are no longer Continuous / Auto Bezier and hold still where they meet the other keyframes.
+
+**3.0.2**
+- **Nullover**: null tools next to the Offsetter. Add Null (Alt: one per layer), Push Keyframes to Null, Nulls follow Points (Alt: Points follow Nulls), Nulls follow Pins (Alt: Pins follow Nulls) and Null Tracer.
+- **Clone Keyframe** and **Reverse Keyframes** (keeps the original ease) in the Graph Editor.
+- **Copy / Paste Ease** works on any number of keyframes, not just one pair.
+- **Scale + / −** now use the *Amount* in px, like Move, instead of %, so big layers no longer jump.
+- The Amount quick values moved into a **▼** menu next to the field.
+- NeoX is now signed with a new certificate. **On 3.0.1, install 3.0.2 by hand once** (see *Install*); later updates install themselves again.
 
 **3.0.1**
 - **True Comp Duplicate, Shift + click**: pick which layers get their own copy of their source; the rest keep the original.
